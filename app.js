@@ -8,14 +8,12 @@ app.use(express.json());
 
 app.use("/api/profiles", profileRoutes);
 
-// Unknown route
 app.use((req, res, next) => {
     const error = new Error("Route not found");
     error.status = 404;
     next(error);
 });
 
-// Central error handling
 app.use((err, req, res, next) => {
     const status = err.status || 500;
 
