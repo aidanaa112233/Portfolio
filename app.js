@@ -9,7 +9,7 @@ app.use(express.json());
 app.use("/api/profiles", profileRoutes);
 
 app.use((req, res, next) => {
-    const error = new Error("Route not found");
+    const error = new Error("Route not found"); 
     error.status = 404;
     next(error);
 });
